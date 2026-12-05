@@ -1,0 +1,25 @@
+import puppeteer from 'puppeteer-core';
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const ctx=b.defaultBrowserContext(); await ctx.overridePermissions('https://tiny-worlds-sims.vercel.app',['clipboard-read','clipboard-write','clipboard-sanitized-write']);
+const p=await b.newPage(); await p.setViewport({width:1280,height:900});
+const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+await p.goto('https://tiny-worlds-sims.vercel.app/?lang=en&v='+Date.now(),{waitUntil:'load'}); await new Promise(r=>setTimeout(r,2500));
+// capture mailto without navigating
+await p.evaluate(()=>{window.__mailto=null;const o=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){if(this.href.startsWith('mailto:')){window.__mailto=this.href;return}return o.call(this)}});
+const addr=await p.$eval('#donateAddr',e=>e.textContent);
+await p.$eval('#donate',e=>e.scrollIntoView({block:'end'}));
+await p.click('#donateCopy'); await new Promise(r=>setTimeout(r,300));
+const btn=await p.$eval('#donateCopy',e=>e.textContent);
+const clip=await p.evaluate(()=>navigator.clipboard.readText().catch(e=>'ERR '+e.message));
+await new Promise(r=>setTimeout(r,1800));
+await p.type('#suggestName','QA'); await p.type('#suggestText','Test suggestion (not sent)');
+await p.$eval('#suggestForm',f=>f.requestSubmit());
+await new Promise(r=>setTimeout(r,500));
+const mailto=await p.evaluate(()=>window.__mailto);
+const status=await p.$eval('#suggestStatus',e=>e.textContent);
+await p.$eval('#suggestText',e=>{e.value='';}); await p.$eval('#suggestName',e=>{e.value='';});
+await p.$eval('#suggestStatus',e=>{e.hidden=true});
+await p.evaluate(()=>scrollTo(0,document.body.scrollHeight)); await new Promise(r=>setTimeout(r,800));
+await p.screenshot({path:'/workspace/hub/capturas/donate_restored.png'});
+console.log(JSON.stringify({addr,btnAfterClick:btn,clip,mailto:mailto&&decodeURIComponent(mailto).slice(0,120),status,errs}));
+await b.close();

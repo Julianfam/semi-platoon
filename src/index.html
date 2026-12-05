@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>(function(){var l;try{l=new URLSearchParams(location.search).get("lang");if(l!=="en"&&l!=="es")l=localStorage.getItem("mm_lang");}catch(e){}window.__mmLang=l==="es"?"es":"en";document.documentElement.lang=window.__mmLang;})();</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230b1424%22/%3E%3Crect x=%2210%22 y=%2224%22 width=%2230%22 height=%2216%22 rx=%223%22 fill=%22%23e8edf5%22/%3E%3Cpath d=%22M40 26h7l7 7v7H40z%22 fill=%22%23ffd25a%22/%3E%3Ccircle cx=%2218%22 cy=%2244%22 r=%224%22 fill=%22%23ffd25a%22/%3E%3Ccircle cx=%2246%22 cy=%2244%22 r=%224%22 fill=%22%23ffd25a%22/%3E%3C/svg%3E">
+<title>Semi Platoon Network — Tiny Worlds</title>
+<meta name="description" content="Speculative visualization: autonomous electric trucks forming and splitting platoons across the US to save energy.">
+<link rel="stylesheet" href="styles.css">
+<!-- tw-extras 2026-11-10: share card + Vercel Web Analytics (cookieless) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tiny Worlds">
+<meta property="og:title" content="Semi Platoon Network / Red de Pelotones de Semis — Tiny Worlds">
+<meta property="og:description" content="Speculative visualization: autonomous electric trucks forming and splitting platoons across the US to save energy.">
+<meta property="og:url" content="https://mm-semi-platoon.vercel.app/">
+<meta property="og:image" content="https://mm-semi-platoon.vercel.app/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Semi Platoon Network / Red de Pelotones de Semis — Tiny Worlds">
+<meta name="twitter:description" content="Speculative visualization: autonomous electric trucks forming and splitting platoons across the US to save energy.">
+<meta name="twitter:image" content="https://mm-semi-platoon.vercel.app/og.jpg">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<canvas id="map"></canvas>
+<div id="chaseWrap" class="hidden"><canvas id="chase"></canvas><div id="tlabels"></div>
+  <div id="chaseBar"><button data-v="chase" class="on" data-t="viewChase"></button><button data-v="side" data-t="viewSide"></button><button data-v="top" data-t="viewTop"></button></div>
+  <div id="chaseHint" data-t="chaseHint"></div><div id="chaseNone" data-t="chaseNone"></div>
+</div>
+<header id="top">
+  <div id="brand"><div id="ttl"><span class="dot"></span><b data-t="title"></b></div><div id="spec" data-t="spec"></div></div>
+  <div id="tright">
+    <div id="views"><button id="vMap" class="on" data-t="map"></button><button id="vChase" data-t="chase"></button></div>
+    <button id="bLang" class="chip" data-t="lang"></button><button id="bAbout" class="chip" aria-label="About">ⓘ</button>
+  </div>
+</header>
+<div id="hud">
+  <div class="k"><span data-t="trucks"></span><b id="hTrucks">–</b></div>
+  <div class="k"><span data-t="platoons"></span><b id="hPlat">–</b></div>
+  <div class="k"><span data-t="largest"></span><b id="hLargest">–</b></div>
+  <div class="k hi"><span data-t="saved"></span><b id="hSaved">–</b></div>
+  <div class="k hi"><span data-t="savePct"></span><b id="hPct">–</b></div>
+  <div class="k ex"><span data-t="co2"></span><b id="hCo2">–</b></div>
+  <div class="k ex"><span data-t="diesel"></span><b id="hGal">–</b></div>
+  <div class="k ex"><span data-t="platShare"></span><b id="hShare">–</b></div>
+  <div class="k clk"><span data-t="simTime"></span><b id="hClock">–</b></div>
+</div>
+<div id="megaBadge"></div><div id="toasts"></div>
+<div id="ff" class="hidden"><div id="ffTxt"></div><div class="bar"><i id="ffBar"></i></div></div>
+<aside id="panel" class="collapsed">
+  <button id="pToggle"><span>⚙</span> <span data-t="controls"></span></button>
+  <div id="pBody">
+    <label class="row"><span data-t="speed"></span></label>
+    <div id="speeds" class="seg"></div>
+    <label class="row"><span data-t="density"></span><b id="densV"></b></label>
+    <input id="dens" type="range" min="40" max="600" step="10" value="300">
+    <div class="row sw"><span><b data-t="mega"></b><small data-t="megaHint"></small></span><label class="switch"><input id="mega" type="checkbox"><i></i></label></div>
+    <button id="bJump" class="jump" data-t="jump"></button>
+    <div class="row sw"><span data-t="labels"></span><label class="switch"><input id="lbl" type="checkbox" checked><i></i></label></div>
+    <div class="row sw"><span data-t="flow"></span><label class="switch"><input id="flw" type="checkbox" checked><i></i></label></div>
+    <div class="legend"><span><i class="lg solo"></i><em data-t="legend_solo"></em></span><span><i class="lg plat"></i><em data-t="legend_plat"></em></span><span><i class="lg mega"></i><em data-t="legend_mega"></em></span><span><i class="lg chg"></i><em data-t="legend_charge"></em></span></div>
+    <p class="note" data-t="mapNote"></p>
+    <button id="bReset" class="ghost" data-t="reset"></button>
+  </div>
+</aside>
+<div id="info" class="hidden"></div>
+<div id="tip" data-t="tip"></div>
+<div id="about" class="hidden"><div class="card"><button id="aClose" class="x">✕</button><div id="aBody"></div></div></div>
+<div id="hubMount"></div>
+<script src="app.js"></script>
+<script src="hubnav.js" data-mount="#hubMount"></script>
+</body>
+</html>
